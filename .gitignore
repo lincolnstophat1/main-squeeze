@@ -1,0 +1,6 @@
+claude-version.html
+tests/shots/
+node_modules/
+*.jks
+*.apk
+key/
