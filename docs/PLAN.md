@@ -2,7 +2,17 @@
 Not started. In no particular order.
 - **Family challenge:** everyone plays the same day and weather, then compares scores.
 - **More to do while selling:** pour timing, combos and VIP customers.
-- **Income:** free to try, one purchase unlocks everything, no ads.
+- **Weekly special day:** one day a week with its own rule, such as a one-drink festival.
+- **Place mastery:** up to 3 stars per place for selling there in person, so old places keep a purpose.
+- **Income:** free to try, one purchase unlocks the full game, extra coins for sale if wanted, no ads.
+
+## App store groundwork
+The game side is built and hidden. Nothing is for sale on the website.
+- The app must provide `window.SQ_STORE` with `prices()`, `buy(id)` returning a receipt, and `restore()`.
+- Products: `full`, `coins_s`, `coins_m`, `coins_l`. Coin packs are worth 2, 5 and 12 of the player's typical days.
+- Free play covers the first two stands and Duck Pond Park (`FREE` in `engine.js`).
+- A grown-up check (a times table question) comes before every purchase. Check each store's current rules for children's apps before release.
+- Still needed: the app itself, store accounts, real billing, and checking receipts on a server.
 
 ## Known balance notes
 - A skilled player ends up about 80 times richer than a careless one by day 60.

@@ -14,12 +14,12 @@ const BASE=['lemon','sugar','ice','cup'];
 const PROD={
  classic:{name:'Classic lemonade',w:1,col:'#ffe14a',fan:{}},
  pink:{name:'Pink lemonade',x:'straw',o:{l:-1,s:0,x:3,i:0},at:50,w:1.22,col:'#ff8fb0',fan:{kid:1.2,tourist:1.1}},
- minty:{name:'Mint lemonade',x:'mint',o:{l:0,s:0,x:2,i:0},at:100,w:1.14,col:'#b9ec8a',fan:{jogger:1.25,worker:1.1}},
- half:{name:'Iced tea lemonade',x:'tea',o:{l:-1,s:-1,x:3,i:0},at:100,w:1.14,col:'#d98a3d',fan:{gran:1.25,worker:1.15}},
- cookie:{name:'Lemon cookies',x:'dough',o:{l:-3,s:-1,x:3,i:0},at:250,w:1.14,col:'#e0b060',food:1,fan:{kid:1.12,gran:1.12}},
- berry:{name:'Blueberry lemonade',x:'blue',o:{l:-1,s:-1,x:3,i:0},at:500,w:1.3,col:'#8f7bea',fan:{jogger:1.15,tourist:1.1}},
- slush:{name:'Mango slush',x:'mango',o:{l:-2,s:-1,x:4,i:1},at:1000,w:1.42,col:'#ffb02e',fan:{kid:1.15,tourist:1.2}},
- fizz:{name:'Honey fizz',x:'honey',o:{l:0,s:-2,x:2,i:0},at:2500,w:1.6,col:'#f5d27a',fan:{worker:1.2,critic:1.3}}};
+ minty:{name:'Mint lemonade',x:'mint',o:{l:0,s:0,x:2,i:0},at:150,w:1.14,col:'#b9ec8a',fan:{jogger:1.25,worker:1.1}},
+ half:{name:'Iced tea lemonade',x:'tea',o:{l:-1,s:-1,x:3,i:0},at:350,w:1.14,col:'#d98a3d',fan:{gran:1.25,worker:1.15}},
+ cookie:{name:'Lemon cookies',x:'dough',o:{l:-3,s:-1,x:3,i:0},at:800,w:1.14,col:'#e0b060',food:1,fan:{kid:1.12,gran:1.12}},
+ berry:{name:'Blueberry lemonade',x:'blue',o:{l:-1,s:-1,x:3,i:0},at:1800,w:1.3,col:'#8f7bea',fan:{jogger:1.15,tourist:1.1}},
+ slush:{name:'Mango slush',x:'mango',o:{l:-2,s:-1,x:4,i:1},at:4000,w:1.42,col:'#ffb02e',fan:{kid:1.15,tourist:1.2}},
+ fizz:{name:'Honey fizz',x:'honey',o:{l:0,s:-2,x:2,i:0},at:9000,w:1.6,col:'#f5d27a',fan:{worker:1.2,critic:1.3}}};
 const PK=Object.keys(PROD),EX=PK.slice(1);
 /* small things to save for between the big upgrades. h = a hat for the team */
 const DECOR={chalk:['Chalkboard',12],pots:['Flower pots',18],bunting:['Bunting',26],straw_h:['Sun hats',30,1],gnome:['Garden gnome',38],radio:['Radio',52],lights:['String lights',72],cap_h:['Team caps',95,1],bowl:['Dog bowl',120],spinner:['Pinwheels',165],rug:['Picnic rug',230],chef_h:['Chef hats',310,1],balloons:['Balloons',430],neon:['Neon lemon',640],bubbles:['Bubble machine',950],party_h:['Party hats',1500,1],jukebox:['Jukebox',2400],statue:['Lemon statue',4200],blimp:['Hot air balloon',9000],crown_h:['Gold crowns',16000,1]};
@@ -47,12 +47,12 @@ const UPS={
  shade:{name:'Shade and seats',base:13,does:'Longer waits, better tips'},
  crew:{name:'Helpers',base:42,does:'Real extra sellers, paid daily'}};
 const VEN={
- home:{name:'Maple Street',tr:1,w:1,rent:0,cost:0,base:0,tier:1,note:'Free spot. Quiet and friendly.',mix:{}},
- park:{name:'Duck Pond Park',tr:1.35,w:1.05,rent:8,cost:320,base:13,tier:2,note:'Joggers and families. Best on weekends.',mix:{jogger:3,kid:2}},
- beach:{name:'Sandy Cove',tr:1.7,w:1.15,rent:26,cost:1150,base:38,tier:3,note:'Booms in the heat, empties in rain.',mix:{tourist:3,kid:1}},
- city:{name:'Clocktower Square',tr:2.1,w:1.3,rent:85,cost:3700,base:112,tier:4,note:'Office crowd. Pays well, hates lines.',mix:{worker:5}},
- stadium:{name:'Home Run Stadium',tr:2.6,w:1.42,rent:240,cost:17000,base:330,tier:5,note:'Huge Friday to Sunday, slow midweek.',mix:{tourist:2,kid:2}},
- fair:{name:'Starlight Fairground',tr:3.2,w:1.6,rent:640,cost:60000,base:930,tier:6,note:'The big time. Everyone is thirsty.',mix:{tourist:4,kid:4}}};
+ home:{name:'Maple Street',tr:1,w:1,rent:0,cost:0,base:8,tier:1,lv:1,note:'Free spot. Quiet and friendly.',mix:{}},
+ park:{name:'Duck Pond Park',tr:1.6,w:1.1,rent:8,cost:220,base:13,tier:2,lv:4,note:'Joggers and families. Best on weekends.',mix:{jogger:3,kid:2}},
+ beach:{name:'Sandy Cove',tr:1.7,w:1.15,rent:26,cost:1150,base:38,tier:3,lv:8,note:'Booms in the heat, empties in rain.',mix:{tourist:3,kid:1}},
+ city:{name:'Clocktower Square',tr:2.1,w:1.3,rent:85,cost:3700,base:112,tier:4,lv:12,note:'Office crowd. Pays well, hates lines.',mix:{worker:5}},
+ stadium:{name:'Home Run Stadium',tr:2.6,w:1.42,rent:240,cost:17000,base:330,tier:5,lv:16,note:'Huge Friday to Sunday, slow midweek.',mix:{tourist:2,kid:2}},
+ fair:{name:'Starlight Fairground',tr:3.2,w:1.6,rent:640,cost:60000,base:930,tier:6,lv:20,note:'The big time. Everyone is thirsty.',mix:{tourist:4,kid:4}}};
 const VK=Object.keys(VEN);
 const TYPES={
  neighbor:{name:'Neighbor',wt:5,w:1,l:0,s:0,i:0,pat:1,tip:.05},
@@ -79,7 +79,7 @@ const Q=(S,x)=>kid(S)?Math.round(x*4)/4:r2(x);
 /* the ledger: EVERY change to cash goes through here, so a day's lines always add up to the change in cash */
 const led=(S,k,x)=>{x=Q(S,x);S.cash=r2(S.cash+x);S.led[k]=r2((S.led[k]||0)+x);return x};
 const OPS=['sales','tips','places','away','events','daily','supplies','repairs','fee','wage','interest'];
-const unlocked=S=>EX.filter(k=>S.stats.cups>=PROD[k].at),slots=S=>S.up.stand+1,menu=S=>PK.filter(k=>k==='classic'||S.menu[k]&&S.menu[k].on);
+const unlocked=S=>EX.filter(k=>S.stats.cups>=PROD[k].at||S.keep[k]||S.menu[k]),slots=S=>S.up.stand+1,menu=S=>PK.filter(k=>k==='classic'||S.menu[k]&&S.menu[k].on);
 const pPrice=(S,k)=>k==='classic'?S.price:S.menu[k].price,setPrice=(S,k,v)=>{v=clamp(Math.round(v*4)/4,.25,99);if(k==='classic')S.price=v;else S.menu[k].price=v};
 const defPrice=(S,k)=>Math.max(S.price+.25,q25(S.price*PROD[k].w)),recOf=(S,k)=>k==='classic'?S.rec:S.menu[k].rec;
 const defRec=(S,k)=>{const o=PROD[k].o;return{l:clamp(S.rec.l+o.l,1,9),s:clamp(S.rec.s+o.s,1,9),i:PROD[k].food?0:clamp(S.rec.i+o.i,0,5),x:2}};
@@ -91,36 +91,66 @@ const newSl=S=>{S.sl={};for(const k in ITEMS)S.sl[k]={s:S.inv[k]}};
 const secret=(S,k)=>{const o=PROD[k].o,c=S.sec.classic,j=()=>pick([-1,0,0,1]);return{l:clamp(c.l+o.l+j(),1,9),s:clamp(c.s+o.s+j(),1,9),x:clamp(o.x+j(),1,6)}};
 const perfect=(S,k,c)=>{const p=S.sec[k];c=c||recOf(S,k);return c.l===p.l&&c.s===p.s&&(c.x||0)===p.x};
 /* what a drink's own reputation does to the price people accept */
-const fame=(S,k)=>(.82+.27*(S.love[k]==null?.7:S.love[k]))*(perfect(S,k)?1.08:1)*(S.crave===k?1.12:1);
+const CRAVE=1.12,fame=(S,k)=>(.82+.27*(S.love[k]==null?.7:S.love[k]))*(perfect(S,k)?1.08:1)*(S.crave===k?CRAVE:1);
+/* Grown-up recipes: one clue per drink. Lemon and sugar are judged together, so every clue has two possible fixes. */
+const TASTE={sharp:'Too sharp',sugary:'Too sweet',strong:'Too strong',watery:'Watery',xmore:'More',xless:'Less'};
+const tasteOf=(dl,ds,dx,min=.5)=>{const m=Math.max(Math.abs(dl),Math.abs(ds));if(Math.max(m,Math.abs(dx))<min)return null;if(Math.abs(dx)>m)return dx<0?'xmore':'xless';const b=dl-ds,t=dl+ds;return Math.abs(b)>=Math.abs(t)?b>0?'sharp':'sugary':t>0?'strong':'watery'};
+const recClue=(S,p,c)=>{const q=S.sec[p];return tasteOf(c.l-q.l,c.s-q.s,(c.x||0)-q.x)};
+/* what a friend says about an ingredient: the exact number, or two numbers on Hard */
+const clueNum=(S,p,k)=>{const v=S.sec[p][k];if(!S.hard)return''+v;const lo=(v*7+S.sec.classic.l*3+p.length)%2&&v>1?v-1:v;return lo+' or '+(lo+1)};
+/* decorations that stand on the ground share 8 set spots around the stand */
+const SPOTS=8,GROUND=['chalk','pots','gnome','bowl','spinner','jukebox','bubbles','balloons'];
+const freeSpot=S=>{const u=Object.values(S.spot);for(let i=0;i<SPOTS;i++)if(!u.includes(i))return i;return 0};
+function swapSpot(S,a,b){for(const k in S.spot)if(S.spot[k]===a)S.spot[k]=b;else if(S.spot[k]===b)S.spot[k]=a}
+/* player level: points for good days, never for money. Level 2 costs 40, and each one after costs 10 more. */
+const LVX=n=>(n-1)*(40+5*(n-2)),lvlOf=S=>{let n=1;while(S.xp>=LVX(n+1))n++;return n};
+const HUSMAX=3,giveHus=S=>S.hus<HUSMAX?(S.hus++,1):0;
+function addXp(S,x){const a=lvlOf(S),o=[];S.xp+=x;for(let n=a+1;n<=lvlOf(S);n++)o.push({k:'level',n,c:led(S,'goals',reward(S)*.3),h:n%3===0?giveHus(S):0});return o}
+/* new stickers since last time: each gives level points, every 10th a gift */
+const stKey=x=>x.g+':'+x.k;
+function collect(S){const l=stickers(S).filter(x=>x.got&&!S.got[stKey(x)]);for(const x of l)S.got[stKey(x)]=1;let gift=0,c=0;const n=stickers(S).filter(x=>x.got).length;while(n>=(S.stk+1)*10){S.stk++;gift=S.stk*10;c=r2(c+led(S,'goals',reward(S)))}
+ return{l:l.map(({g,k,name})=>({g,k,name})),gift,c,lv:l.length?addXp(S,l.length*10):[]}}
+/* after buying something between days: queue its celebration. small = a quick note instead of a window */
+function celebrate(S,first,small){const q=collect(S);if(first)S.pops.push(first);if(q.l.length&&!small&&!first)S.pops.push({k:'stick',l:q.l,gift:q.gift,c:q.c});else if(q.gift)S.pops.push({k:'stick',l:q.l,gift:q.gift,c:q.c});S.pops.push(...q.lv);return q}
+/* hustle: 1.7x speed for 4 seconds. Never spent when nobody is waiting. */
+function hustle(S,d){if(!S.hus)return'none';if(d.boost>0)return'on';if(!d.q.length)return'empty';S.hus--;d.boost=4;return'ok'}
+const clock=t=>{const m=540+Math.round(clamp(t/DUR,0,1)*96)*5,h=Math.floor(m/60);return((h+11)%12+1)+':'+String(m%60).padStart(2,'0')+(h<12?' am':' pm')};
 const decN=(S,h)=>Object.keys(S.dec).filter(k=>DECOR[k]&&!!DECOR[k][2]===!!h).length;
 const decCost=(S,k)=>Math.round(DECOR[k][1]*townM(S));
-function buyDec(S,k){const c=decCost(S,k);if(S.dec[k]||c>S.cash)return false;invest(S,c);S.dec[k]=1;if(DECOR[k][2])S.hat=k;return true}
-function migrate(S){S.led=S.led||{};if(S.start==null)S.start=S.cash;S.menu=S.menu||{};S.mix=S.mix||{classic:1};S.jug=S.jug||{};
+function buyDec(S,k){const c=decCost(S,k);if(S.dec[k]||c>S.cash)return false;invest(S,c);S.dec[k]=1;if(DECOR[k][2])S.hat=k;if(GROUND.includes(k))S.spot[k]=freeSpot(S);return true}
+function migrate(S){const v0=S.v||1;S.led=S.led||{};S.keep=S.keep||{};if(S.start==null)S.start=S.cash;S.menu=S.menu||{};S.mix=S.mix||{classic:1};S.jug=S.jug||{};
  for(const k in ITEMS){S.inv[k]=Math.max(0,Math.round(S.inv[k]||0));if(!S.mkt[k])S.mkt[k]=1}
  for(const k in S.menu){const m=S.menu[k];if(!m.rec){const n=newItem(S,k,m.on);n.price=Math.max(.25,n.price+(m.d||0)*.25);S.menu[k]=n}}
- delete S.today;delete S.plan;for(const k of['cups','earned','best','taps'])if(!Number.isFinite(S.stats[k]))S.stats[k]=k==='earned'?r2(S.hist.reduce((a,h)=>a+Math.max(0,h.p),0)):0;delete S.rival;if((S.v||1)<4)S.up.crew=S.up.crew>=8?3:S.up.crew>=4?2:S.up.crew?1:0;if(!S.sl)newSl(S);for(const q of S.quests)if(q.r==null)q.r=reward(S);if(!S.sec){S.sec={classic:{l:S.taste.l,s:S.taste.s,x:0}};for(const k of EX)S.sec[k]=secret(S,k)}
+ delete S.today;delete S.plan;for(const k of['cups','earned','best','taps'])if(!Number.isFinite(S.stats[k]))S.stats[k]=k==='earned'?r2(S.hist.reduce((a,h)=>a+Math.max(0,h.p),0)):0;delete S.rival;if(v0<4)S.up.crew=S.up.crew>=8?3:S.up.crew>=4?2:S.up.crew?1:0;if(!S.sl)newSl(S);for(const q of S.quests)if(q.r==null)q.r=reward(S);if(!S.sec){S.sec={classic:{l:S.taste.l,s:S.taste.s,x:0}};for(const k of EX)S.sec[k]=secret(S,k)}
  for(const k of['clue','love','found','dec','reg','made','seen','learn'])S[k]=S[k]||{};if(!S.creep)S.creep=.9;S.rise=S.rise||0;S.run=S.run||0;S.stk=S.stk||0;S.daily=S.daily||{n:0,d:''};if(S.order===undefined)S.order=null;
- if(S.v!==5&&S.stats.cups>0){S.made.classic=1;for(const k in S.menu)if(S.stats.cups>PROD[k].at+20)S.made[k]=1}
- S.v=5;for(const q of S.quests){if(q.k==='rep')q.t=`Reach a ${(q.n/20).toFixed(1)} star rating`;if(q.k==='yum')q.t='Average 4 stars on drinks 2 days in a row';if(q.k==='nowaste')q.t='End a day nearly out of stock, without selling out'}return S}
+ if(v0<5&&S.stats.cups>0){S.made.classic=1;for(const k in S.menu)if(S.stats.cups>PROD[k].at+20)S.made[k]=1}
+ for(const k of['spot','got','tries'])S[k]=S[k]||{};S.pops=S.pops||[];S.hard=S.hard||0;if(S.hardN==null)S.hardN=S.hard;if(S.hus==null)S.hus=1;if(S.xp==null)S.xp=0;
+ for(const k of GROUND)if(S.dec[k]&&S.spot[k]==null)S.spot[k]=freeSpot(S);
+ /* version 6: drinks need more cups and places need a level. Nobody loses anything they had. */
+ if(v0<6){for(const k in OLDAT)if(S.stats.cups>=OLDAT[k])S.keep[k]=1;for(const x of stickers(S))if(x.got)S.got[stKey(x)]=1;
+  if(S.stats.cups>0||S.day>1){S.xp=(S.day-1)*12+Math.max(0,S.qn-S.quests.length)*10+Object.keys(S.got).length*10+Object.keys(S.found).length*20;
+   for(const v of VK)if(S.loc[v]||S.up.stand>=VEN[v].tier)S.xp=Math.max(S.xp,LVX(VEN[v].lv));S.pops.push({k:'level',n:lvlOf(S),first:1})}}
+ S.v=6;for(const q of S.quests){if(q.k==='rep')q.t=`Reach a ${(q.n/20).toFixed(1)} star rating`;if(q.k==='yum')q.t=YUM;if(q.k==='nowaste')q.t='End a day nearly out of stock, without selling out'}return S}
+const OLDAT={pink:50,minty:100,half:100,cookie:250,berry:500,slush:1000,fizz:2500},YUM='Average 4 stars across all drinks, 2 days in a row';
 /* hand out anything newly earned: ingredient, a starter pack, and a menu spot if there is one */
 function grant(S){const n=[];for(const k of unlocked(S))if(!S.menu[k]){S.menu[k]=newItem(S,k,menu(S).length-1<slots(S)?1:0);mv(S,PROD[k].x,'g',10);n.push(k)}return n}
-const nextUnlock=S=>EX.find(k=>S.stats.cups<PROD[k].at)||null;
+const nextUnlock=S=>EX.find(k=>!unlocked(S).includes(k))||null;
 function toggle(S,k){const m=S.menu[k];if(!m)return false;if(!m.on&&menu(S).length-1>=slots(S))return false;m.on=m.on?0:1;return true}
 const dow=S=>(S.day-1)%7, season=S=>Math.floor((S.day-1)/SLEN)%4;
 const townM=S=>Math.pow(1.45,S.town);
 function mod(S,k){let m=1;for(const x of S.mods)if(x.k===k&&!(x.wait>0))m*=x.m;return m}
 
 function fresh(mode,name,carry){
- const S={v:5,mode,name:name||'My Lemonade',day:1,cash:mode==='kid'?25:20,loan:0,town:0,gold:0,perks:{},
+ const S={v:6,mode,name:name||'My Lemonade',day:1,cash:mode==='kid'?25:20,loan:0,town:0,gold:0,perks:{},
   inv:{lemon:0,sugar:0,ice:0,cup:0},rec:{l:4,s:4,i:2},price:1,rep:50,taste:{l:5,s:5},
   up:{stand:1,counter:0,sign:0,juicer:0,cooler:0,shade:0,crew:0},venue:'home',loc:{},
   mkt:{lemon:1,sugar:1,ice:1,cup:1},mods:[],fc:[],week:0,avg:6,goal:null,spent:0,quests:[],qn:0,
   hist:[],news:null,stats:{cups:0,earned:0,best:0,taps:0},real:Date.now()};migrate(S);
  if(carry){S.town=carry.town;S.gold=carry.gold;S.perks=carry.perks;S.stats=carry.stats;
-  S.cash=(S.cash+20*(S.perks.fame||0))*townM(S);S.rep=50+5*(S.perks.fame||0);S.cash=Q(S,S.cash);if(carry.menu)for(const k in carry.menu)S.menu[k]=newItem(S,k,0);for(const k of['reg','made','seen','learn','daily','stk','dec','hat'])if(carry[k]!=null)S[k]=carry[k]}
- S.start=S.cash;do{S.taste={l:pick([3,4,5,6,7]),s:pick([3,4,5,6,7])}}while(Math.abs(S.taste.l-4)+Math.abs(S.taste.s-4)<2);S.sec=null;S.v=5;migrate(S);S.tut=carry?0:1;if(carry)for(const id in S.reg)for(let l=2;l<=Math.min(3,flv(S.reg[id]));l++)giveClue(S,id);
+  S.cash=(S.cash+20*(S.perks.fame||0))*townM(S);S.rep=50+5*(S.perks.fame||0);S.cash=Q(S,S.cash);if(carry.menu)for(const k in carry.menu)S.menu[k]=newItem(S,k,0);for(const k of['reg','made','seen','learn','daily','stk','dec','hat','xp','got','spot','keep','hus','hard','hardN','pops'])if(carry[k]!=null)S[k]=carry[k]}
+ S.start=S.cash;do{S.taste={l:pick([3,4,5,6,7]),s:pick([3,4,5,6,7])}}while(Math.abs(S.taste.l-4)+Math.abs(S.taste.s-4)<2);S.sec=null;migrate(S);S.tut=carry?0:1;if(carry)for(const id in S.reg)for(let l=2;l<=Math.min(3,flv(S.reg[id]));l++)giveClue(S,id);
  for(let i=0;i<4;i++)S.fc.push(rollWx(S,i));
- S.fc[0]={w:'sun',t:78,say:'sun'};fillQuests(S);return S}
+ S.fc[0]={w:'sun',t:78,say:'sun'};for(const x of stickers(S))if(x.got)S.got[stKey(x)]=1;fillQuests(S);return S}
 
 function rollWx(S,ahead){
  const se=Math.floor((S.day-1+ahead)/SLEN)%4,r=rnd();
@@ -128,13 +158,15 @@ function rollWx(S,ahead){
  const w=['storm','rain','cloud','sun','hot','wave'][tab.findIndex(x=>r<x)<0?5:tab.findIndex(x=>r<x)];
  const f={w,t:Math.round(STEMP[se]+WX[w].t+gauss()*4)};
  const ks=Object.keys(WX);let say=w;
- if(rnd()<(kid(S)?.05:.2))say=ks[clamp(ks.indexOf(w)+pick([-1,1]),0,5)];
- f.say=say;return f}
+ if(rnd()<(kid(S)?.05:S.hard?.3:.2))say=ks[clamp(ks.indexOf(w)+pick([-1,1]),0,5)];
+ f.say=say;if(S.day+ahead>=6){f.rush=rollRush();f.rs=kid(S)||rnd()<.8?f.rush:rollRush()}return f}
+/* when the big crowd comes. rush = the truth, rs = what the forecast says */
+const RUSHT={mid:[.5],early:[.16],late:[.82],two:[.18,.8]},rollRush=()=>{const x=rnd();return x<.55?'mid':x<.7?'early':x<.85?'late':'two'};
 const tempF=t=>clamp((t-38)/40,.25,1.45);
 
 function cost(S,item,n){ // n units, bulk discount
  const pk=packs(S,item),bulk=n>=pk[2]?.75:n>=pk[1]?.88:1;
- return creep(S)*n*ITEMS[item].c*S.mkt[item]*mod(S,item)*Math.pow(1.24,S.up.stand-1)*Math.pow(1.12,S.town)*Math.pow(.94,S.perks.deal||0)*bulk*(kid(S)?.9:1)}
+ return creep(S)*n*ITEMS[item].c*S.mkt[item]*mod(S,item)*Math.pow(1.24,S.up.stand-1)*Math.pow(1.12,S.town)*Math.pow(.94,S.perks.deal||0)*bulk*(kid(S)?.9:S.hard?1.15:1)}
 /* kids: whole coins, and a double pack is always at least 1 coin cheaper than two small ones */
 const priceOf=(S,item,n)=>{if(!kid(S))return Math.max(.01,r2(cost(S,item,n)));const pk=packs(S,item);let p=q25(cost(S,item,n));for(let i=1;i<3;i++)if(n===pk[i])p=Math.max(.25,Math.min(p,priceOf(S,item,pk[i-1])*2-.25));return p};
 const store=S=>Math.round(70*Math.pow(1.36,S.up.cooler));
@@ -172,11 +204,13 @@ const goalCost=S=>{const g=S.goal;if(!g)return 0;const[a,k]=g.split(':');return 
 function invest(S,c){led(S,'upgrades',-c);S.spent+=c}
 function upgrade(S,k){const c=upCost(S,k);if(c==null||c>S.cash||(k!=='stand'&&S.up[k]>=maxLvl(S,k)))return false;invest(S,c);S.up[k]++;if(S.goal==='up:'+k)S.goal=null;
  if(k==='stand')for(const p of ['classic',...Object.keys(S.menu)])setPrice(S,p,pPrice(S,p)*1.25);return true}
-function buyLoc(S,id){const c=locCost(S,id);if(S.loc[id]||id==='home'||c>S.cash||S.up.stand<VEN[id].tier)return false;invest(S,c);S.loc[id]={lvl:1,cond:1,mgr:0,bank:0};if(S.goal==='loc:'+id)S.goal=null;return true}
+const canLoc=(S,id)=>S.up.stand>=VEN[id].tier&&lvlOf(S)>=VEN[id].lv;
+function buyLoc(S,id){const c=locCost(S,id);if(S.loc[id]||id==='home'||c>S.cash||!canLoc(S,id))return false;invest(S,c);S.loc[id]={lvl:1,cond:1,mgr:0,bank:0};if(S.goal==='loc:'+id)S.goal=null;return true}
 function upLoc(S,id){const c=locUpCost(S,id);if(c==null||c>S.cash)return false;invest(S,c);S.loc[id].lvl++;return true}
 function hire(S,id){const c=mgrCost(S,id);if(S.loc[id].mgr||c>S.cash)return false;invest(S,c);S.loc[id].mgr=1;return true}
 function fix(S,id){const c=fixCost(S,id);if(c>S.cash)return false;led(S,'repairs',-c);S.loc[id].cond=1;return true}
 const locRate=(S,id)=>{const l=S.loc[id];return VEN[id].base*lvlM(l.lvl)*(.25+.75*l.cond)*townM(S)};
+const homeRate=S=>VEN.home.base*townM(S);
 function shift(S,id,luck,f=1){const l=S.loc[id],n=locRate(S,id)*luck;l.cond=clamp(l.cond-(kid(S)?.03:.055)*(l.mgr?.4:1)*f,0,1);return n}
 /* prices: starter prices for 3 weeks. After that each Monday can bring a rise, announced on Saturday, and it is
    sized by how many days of costs you could cover: under 4 days of cash means no rise at all. */
@@ -189,7 +223,8 @@ const fee=S=>creep(S)*(TIERS[S.up.stand].fee*Math.pow(1.3,S.town)+VEN[S.venue].r
 const sellers=S=>1+S.up.crew;
 const refill=S=>.03*S.up.cooler;
 const cupsMax=S=>45*Math.pow(.97,menu(S).length-1)*Math.pow(1.15,S.up.counter)*Math.pow(1.05,S.up.juicer)*(1+.55*S.up.crew)*Math.pow(1.1,S.up.stand-1);
-const wtp=S=>1.32*Math.pow(1.3,S.up.stand-1)*VEN[S.venue].w*(.72+.56*S.rep/100)*Math.pow(1.06,S.perks.taste||0)*Math.pow(1.12,S.town);
+/* on Hard, people also pay 10% less */
+const wtp=S=>(S.hard?.9:1)*1.32*Math.pow(1.3,S.up.stand-1)*VEN[S.venue].w*(.72+.56*S.rep/100)*Math.pow(1.06,S.perks.taste||0)*Math.pow(1.12,S.town);
 function traffic(S,w,t){const v=VEN[S.venue],d=dow(S);let m=[.9,.9,.95,1,1.1,1.25,1.15][d];
  if(S.venue==='stadium')m=d>=4?1.35:.62;if(S.venue==='park')m=d>=5?1.4:.88;if(S.venue==='city')m=d>=5?.7:1.12;
  let wd=WX[w].d;if(S.venue==='beach')wd=Math.pow(wd,1.6);
@@ -204,15 +239,15 @@ function openDay(S){const f=S.fc[0],ex=traffic(S,f.w,f.t)*Math.exp(gauss()*(kid(
  const G=clamp(Math.round(ex/1.35),1,46),per=ex/G,arr=[],mix={};
  for(const k in TYPES)mix[k]=TYPES[k].wt+(VEN[S.venue].mix[k]||0);const tot=sum(mix);
  for(let i=0;i<G;i++){let r=rnd()*tot,ty='neighbor';for(const k in mix){r-=mix[k];if(r<=0){ty=k;break}}
-  const u=rnd();arr.push({id:i,ty,t:(rnd()<.45?.5+gauss()*.12:u)*DUR,n:Math.max(1,Math.round(per*(.6+rnd()*.8))),w:TYPES[ty].w*Math.exp(gauss()*.26),st:'walk'})}
+  const u=rnd();arr.push({id:i,ty,t:(rnd()<.45?pick(RUSHT[f.rush||'mid'])+gauss()*(f.rush&&f.rush!=='mid'?.09:.12):u)*DUR,n:Math.max(1,Math.round(per*(.6+rnd()*.8))),w:TYPES[ty].w*Math.exp(gauss()*.26),st:'walk'})}
  if(rnd()<.05&&S.day>4){const c=pick(arr);c.ty='critic';c.w=1.7}
- if(rnd()<.8){const el=Object.keys(REG).filter(k=>REG[k].fav==='classic'||S.menu[REG[k].fav]);let t=el.length>1&&S.lastReg?el.filter(k=>k!==S.lastReg):el;const on=t.filter(k=>menu(S).includes(REG[k].fav));if(on.length&&rnd()<.75)t=on;const k=pick(t);S.lastReg=k;const c=pick(arr);c.reg=k;c.ty=REG[k].ty;c.w=1.5;c.t=DUR*(.25+rnd()*.45)}
+ if(rnd()<.8){const el=Object.keys(REG).filter(k=>REG[k].fav==='classic'||S.menu[REG[k].fav]);const on=el.filter(k=>menu(S).includes(REG[k].fav)),t=on.filter(k=>k!==S.lastReg);const k=pick(t.length?t:on);S.lastReg=k;const c=pick(arr);c.reg=k;c.ty=REG[k].ty;c.w=1.5;c.t=DUR*(.25+rnd()*.45)}
  for(const c of arr)c.t=clamp(c.t,0,DUR-1);arr.sort((a,b)=>a.t-b.t);arr[0].t=0;if(arr[2])arr[1].t=Math.min(arr[1].t,1.5);
  return{t:0,sec:S.sec,w:f.w,temp:f.t,id:ideal(S,f.t),arr,news:[],i:0,q:[],sv:Array(sellers(S)).fill(null),hold:0,cap:cupsMax(S),done:false,boost:0,
   walk:[],r:{sold:0,rev:0,tips:0,miss:{price:0,line:0,stock:0,bored:0},say:{},sat:0,satN:0,satQ:0,qual:0,seen:0,by:{}}}}
 const like=(c,k)=>{c.a=c.a||{};if(c.a[k]==null)c.a[k]=(PROD[k].fan[c.ty]||1)*Math.exp(gauss()*.2);return c.a[k]};
 /* pick the item with the best value for this customer; null = nothing worth the price */
-function choose(S,c,W,mk){let b=null,bv=-1;if(c.reg){const f=REG[c.reg].fav;if(mk.includes(f)&&canMake(S,f)>0&&pPrice(S,f)<=W*PROD[f].w*fame(S,f)*1.5)return f}for(const k of mk){if(canMake(S,k)<1)continue;const val=W*c.w*PROD[k].w*fame(S,k)*(PROD[k].food?(S.fc[0].t>84?.85:S.fc[0].t<66?1.15:1):1),v=val*like(c,k)/pPrice(S,k);if(val*Math.max(.9,like(c,k))>=pPrice(S,k)&&v>bv){bv=v;b=k}}return b}
+function choose(S,c,W,mk){let b=null,bv=-1,wv=-1;if(c.reg){const f=REG[c.reg].fav;if(mk.includes(f)&&canMake(S,f)>0&&pPrice(S,f)<=W*PROD[f].w*fame(S,f)*1.5)return f}for(const k of mk){if(canMake(S,k)<1)continue;const val=W*c.w*PROD[k].w*fame(S,k)*(PROD[k].food?(S.fc[0].t>84?.85:S.fc[0].t<66?1.15:1):1),v=val*like(c,k)/pPrice(S,k);if(v>wv){wv=v;c.want=k}if(val*Math.max(.9,like(c,k))>=pPrice(S,k)&&v>bv){bv=v;b=k}}return b}
 const ring=(S,r,k,n,pay)=>{pay=led(S,'sales',pay);r.rev=r2(r.rev+pay);r.sold+=n;const b=r.by[k]=r.by[k]||{n:0,rev:0};b.n+=n;b.rev=r2(b.rev+pay);return pay};
 function giveClue(S,id){const f=REG[id].fav,q=S.clue[f]=S.clue[f]||{},z=(f==='classic'?['l','s']:['l','s','x']).filter(k=>q[k]==null);if(!z.length)return false;q[pick(z)]=id;return true}
 const flv=p=>REGP.filter(x=>p>=x).length;
@@ -223,11 +258,11 @@ function rate(S,d,c){const T=TYPES[c.ty],P=PROD[c.p],r=c.jr,I=idOf(d,c.p),dl=r.l
  const rc=recOf(S,c.p),key=[rc.l,rc.s,rc.x||0].join(),same=r.l===rc.l&&r.s===rc.s&&(r.x||0)===(rc.x||0);
  if(same&&B.hk!==key){B.hk=key;B.hint={};B.hn=0}
  if(B.hi!==rc.i){B.hi=rc.i;if(B.hint){delete B.hint.icy;delete B.hint.warm}}
- if(same)B.hn+=c.n;
+ if(same)B.hn+=c.n;const kk=key+','+(P.food?0:rc.i);if(same){if(B.kk!==kk){B.kk=kk;B.kh=0;B.kn=0}if(B.mk!==key){B.mk=key;B.mq=0;B.mn=0}B.mq+=Math.exp(-(dl*dl+ds*ds+dx*dx)*.085)*c.n;B.mn+=c.n}
  if(b[1]>.9&&rnd()<.75){say(b[0],c.n);if(same)B.hint[b[0]]=(B.hint[b[0]]||0)+c.n}else if(ql>.86)say('yum',c.n);
  B.q=(B.q||0)+ql*c.n;B.qn=(B.qn||0)+c.n;
  const fair=clamp(1.35-.55*c.px/(wtp(S)*P.w*fame(S,c.p)*.75),0,1);
- const wait=clamp(1-c.wait/14,0,1);c.ql=ql;c.happy=clamp(ql*.72+fair*.18+wait*.1,0,1);B.h=(B.h||0)+c.happy*c.n;d.r.hs=(d.r.hs||0)+c.happy*c.n;S.made[c.p]=1;S.seen[c.ty]=1;S.seen[d.w]=1;
+ const wait=clamp(1-c.wait/14,0,1);c.ql=ql;c.happy=clamp(ql*.72+fair*.18+wait*.1,0,1);B.h=(B.h||0)+c.happy*c.n;if(same){B.kh+=c.happy*c.n;B.kn+=c.n}d.r.hs=(d.r.hs||0)+c.happy*c.n;S.made[c.p]=1;S.seen[c.ty]=1;S.seen[d.w]=1;
  if(perfect(S,c.p,r)){B.pf=(B.pf||0)+c.n;if(B.pf>=5&&!S.found[c.p]){S.found[c.p]=1;d.news.push(c.p)}}
  if(c.reg){const g=c.p===REG[c.reg].fav&&ql>=.75?2:1;d.r.reg={id:c.reg,fav:g>1,...friend(S,c.reg,g)}}return c.happy}
 function step(S,d,dt){const out=[],r=d.r,mk=menu(S),W=wtp(S)*(.8+.2*WX[d.w].d)*mod(S,'wtp');d.t+=dt;if(d.boost>0)d.boost-=dt;
@@ -244,7 +279,7 @@ function step(S,d,dt){const out=[],r=d.r,mk=menu(S),W=wtp(S)*(.8+.2*WX[d.w].d)*m
   const c=d.sv[z],sp=d.boost>0?1.7:1,use=Math.min(left,c.tm/sp);c.tm-=use*sp;left-=use;
   if(c.tm<=1e-6){d.sv[z]=null;c.slot=null;d.q.splice(d.q.indexOf(c),1);if(canMake(S,c.p)<1){const alt=choose(S,c,W,mk);if(alt){c.p=alt;c.px=pPrice(S,alt)}}c.px=Math.min(c.px,pPrice(S,c.p));if(!PROD[c.p].food)for(let q=c.n;q-->0;)if(rnd()<refill(S)&&canMake(S,c.p)>c.n)c.n++;const n=Math.min(c.n,canMake(S,c.p));
    if(n<c.n)r.miss.stock+=c.n-n;if(!n){c.st='pass';out.push({k:'pass',c,why:'stock'});continue}
-   pour(S,n,c.p);c.jr={...S.jug[c.p]};const pay=ring(S,r,c.p,n,n*c.px);const h=rate(S,d,c);const wgt=c.ty==='critic'?r.sold*.35+6:n;
+   pour(S,n,c.p);c.n=n;c.jr={...S.jug[c.p]};const pay=ring(S,r,c.p,n,n*c.px);const h=rate(S,d,c);const wgt=c.ty==='critic'?r.sold*.35+6:n;
    r.sat+=h*wgt;r.satN+=wgt;r.qual+=c.ql*n;r.satQ+=n;c.st='sold';
    let tip=0;if(h>.68&&rnd()<.28+.04*S.up.shade)tip=pay*(TYPES[c.ty].tip+.06+.02*S.up.shade)*2*(1+.1*decN(S,1));tip=kid(S)?Math.ceil(tip*4)/4:r2(tip);
    out.push({k:'sold',c,pay,n,h,tip})}}}
@@ -304,7 +339,7 @@ function fillQuests(S){while(S.quests.length<3){const have=S.quests.map(q=>q.k),
  const b=Math.max(18,Math.round(guess(S)*.95)),q={k,id:++S.qn,p:0,r:reward(S)};
  if(k==='cups'){q.n=Math.round(b*1.05);q.t=`Sell ${q.n} cups in one day`}
  if(k==='rev'){q.n=Math.round(b*S.price*.95);q.t='rev'}
- if(k==='yum'){q.n=2;q.t='Average 4 stars on drinks 2 days in a row'}
+ if(k==='yum'){q.n=2;q.t=YUM}
  if(k==='rep'){q.n=Math.min(96,Math.round(S.rep)+6);q.t=`Reach a ${(q.n/20).toFixed(1)} star rating`}
  if(k==='tips'){q.n=5+Math.min(10,S.qn);q.t=`Tap ${q.n} tips`;q.base=S.stats.taps}
  if(k==='nowaste'){q.n=1;q.t='End a day nearly out of stock, without selling out'}
@@ -325,22 +360,26 @@ function closeDay(S,d){const r=d?d.r:{sold:0,rev:0,tips:0,miss:{price:0,line:0,s
  if(S.back){const b=S.back;for(const p in b.price||{})if(pPrice(S,p)===b.price[p][1])setPrice(S,p,b.price[p][0]);for(const p in b.ice||{})if(recOf(S,p).i===b.ice[p][1])recOf(S,p).i=b.ice[p][0];delete S.back}
  R.ql=r.sold?clamp(r.qual/Math.max(1,r.satQ||r.sold),0,1):0;R.left=canPour(S);R.hap=r.satQ?r.hs/r.satQ:0;
  // money in and out, every line through the ledger
- led(S,'fee',-fee(S)*(d?1:.5));led(S,'wage',-wage(S)*(d?1:.4));R.pl={};
- for(const id in S.loc)if(id!==S.venue){const lk=clamp(.95+gauss()*.18,.4,1.5)*(.7+.3*WX[S.fc[0].w].d);R.pl[id]=led(S,'places',shift(S,id,lk))}else S.loc[id].cond=clamp(S.loc[id].cond-.02,0,1);
+ led(S,'fee',-fee(S)*(d?1:.5));led(S,'wage',-wage(S)*(d?1:.4));R.pl={};R.cond={};R.at=S.venue;R.menu=menu(S);
+ const wl=()=>clamp(.95+gauss()*.06,.75,1.15)*(.7+.3*WX[S.fc[0].w].d);if(S.venue!=='home')R.pl.home=led(S,'places',homeRate(S)*wl());
+ for(const id in S.loc)if(id!==S.venue){const lk=wl();R.cond[id]=S.loc[id].cond;R.pl[id]=led(S,'places',shift(S,id,lk))}else S.loc[id].cond=clamp(S.loc[id].cond-.02,0,1);
  if(S.loan>0)led(S,'interest',-S.loan*.03);
  {const L=S.led;S.run=S.run*.75+.25*-((L.supplies||0)+(L.fee||0)+(L.wage||0))}
  const L=S.led,op=r2(OPS.reduce((a,k)=>a+(L[k]||0),0));S.week=r2(S.week+op);S.avg=Math.max(4,S.avg*.8+Math.max(0,op-(L.away||0))*.2);
  // fans
  const rp=S.rep;if(r.satN){const w=clamp(r.satN/25,.2,1),lost=(r.miss.stock+r.miss.line+r.miss.bored)/Math.max(1,r.seen);S.rep=clamp(S.rep+(r.sat/r.satN*104-(kid(S)?0:3*(S.up.stand-1))-S.rep)*.13*w-lost*5*(kid(S)?.4:1),kid(S)?50:35,100)}else S.rep=clamp(S.rep-1.5,kid(S)?50:35,100);R.dr=S.rep-rp;
  for(const k in r.by){const b=r.by[k];if(b.qn)S.love[k]=(S.love[k]==null?.7:S.love[k])*.5+b.q/b.qn*.5}
- if(d&&d.r.reg)R.reg=d.r.reg;R.perf=d?d.news:[];R.hints={};for(const p in r.by){const b=r.by[p],c=recOf(S,p),key=[c.l,c.s,c.x||0].join();if(b.hk!==key||!b.hn)continue;const ok=perfect(S,p),a=Object.entries(b.hint).filter(x=>x[1]>=b.hn*.12&&!(b.hi!==c.i&&(x[0]==='icy'||x[0]==='warm'))&&!(ok&&x[0]!=='icy'&&x[0]!=='warm')).sort((x,y)=>y[1]-x[1]);if(a.length)R.hints[p]={key,l:a.map(x=>x[0]),big:a[0][1]>=b.hn*.2?a[0][0]:null}}
- if(S.order){const o=S.order;o.got+=(r.by[o.p]||{n:0}).n;o.days--;if(o.got>=o.n){led(S,'goals',o.r);R.order={ok:1,...o};S.order=null;S.orders=(S.orders||0)+1;const q=friend(S,o.who,2);if(q.up&&!(R.reg&&R.reg.up))R.reg={id:o.who,fav:true,...q}}else if(o.days<=0){R.order={ok:0,...o};S.order=null}}
+ if(d&&d.r.reg)R.reg=d.r.reg;R.perf=d?d.news:[];R.hints={};R.clue={};for(const p in r.by){const b=r.by[p],c=recOf(S,p),key=[c.l,c.s,c.x||0].join();if(b.mk!==key)b.kn=0;if(b.hk!==key||!b.hn)continue;const ok=perfect(S,p),a=Object.entries(b.hint).filter(x=>x[1]>=b.hn*.12&&!(b.hi!==c.i&&(x[0]==='icy'||x[0]==='warm'))&&!(ok&&x[0]!=='icy'&&x[0]!=='warm')).sort((x,y)=>y[1]-x[1]);if(!kid(S)){const q=recClue(S,p,c),ice=a.find(x=>x[0]==='icy'||x[0]==='warm');R.clue[p]={key,q,ice:ice&&ice[1]>=b.hn*.2?ice[0]:null}}
+  {const T=S.tries[p]=(S.tries[p]||[]).filter(t=>t.k!==key);if(b.mk===key&&b.mn)T.push({k:key,st:Math.round(b.mq/b.mn*50)/10});if(T.length>12)T.shift()}
+  if(a.length)R.hints[p]={key,l:a.map(x=>x[0]),big:a[0][1]>=b.hn*.2?a[0][0]:null}}
+ if(S.order&&!S.order.ask){const o=S.order;o.got+=(r.by[o.p]||{n:0}).n;o.days--;if(o.got>=o.n){led(S,'goals',o.r);R.order={ok:1,...o};S.order=null;S.orders=(S.orders||0)+1;const q=friend(S,o.who,2);if(q.up&&!(R.reg&&R.reg.up))R.reg={id:o.who,fav:true,...q}}else if(o.days<=0){R.order={ok:0,...o};S.order=null}}
  // orders learned for tomorrow's shopping
  if(r.sold>4){const mk=menu(S);for(const k of mk){const now=((r.by[k]||{n:0}).n)/r.sold;S.mix[k]=S.mix[k]==null?now:S.mix[k]*.55+now*.45}}
  // weekly tax, on the week's profit
  if(S.day%7===0){if(!kid(S)&&S.week>0){R.taxRate=.09+.025*S.up.stand;R.taxOn=S.week;R.tax=-led(S,'tax',-S.week*R.taxRate)}S.week=0}
  S.stats.cups+=R.sold;R.won=checkQuests(S,{...r,ql:R.hap,left:R.left});
- {const n=stickers(S).filter(x=>x.got).length;while(n>=(S.stk+1)*10){S.stk++;R.stk=S.stk*10;led(S,'goals',reward(S))}}
+ let hus=0;for(const p of R.perf)hus+=giveHus(S);
+ const st=collect(S);R.stickers=st.l;R.stk=st.gift;R.xp=(r.sold>=10?10:0)+(r.sold>=10&&R.hap>=.8?5:0)+R.won.length*10+R.perf.length*20;const ups=[...st.lv,...addXp(S,R.xp)];R.xp+=st.l.length*10;R.ups=ups.map(u=>u.n);
  R.profit=r2(op+(L.tax||0)+(L.goals||0));
  S.stats.earned=r2(S.stats.earned+R.rev+R.tips+(L.places||0));S.stats.best=Math.max(S.stats.best,R.profit);
  // loans and running out
@@ -351,10 +390,16 @@ function closeDay(S,d){const r=d?d.r:{sold:0,rev:0,tips:0,miss:{price:0,line:0,s
  for(const k in S.inv){const x=Math.round(S.inv[k]*rotOf(S,k));if(x)mv(S,k,'w',-x)}
  if(kid(S)&&S.cash<8&&!(canPour(S)>=10))led(S,'gift',12);
  if(!kid(S)&&S.cash<5&&canPour(S)<8){const n=r2(15*Math.pow(1.24,S.up.stand-1));S.loan=r2(S.loan+n);led(S,'borrowed',n)}
- R.new=grant(S);R.lesson=lesson(S,R,L);R.stock={...S.inv};R.sl=S.sl;R.jug={};for(const p in S.jug)if(S.jug[p].n)R.jug[p]=S.jug[p].n;newSl(S);
+ R.new=grant(S);
+ /* the celebration queue: one window per kind, kept in the save until each is closed */
+ if(R.new.length)S.pops.push({k:'drink',ks:R.new});if(R.perf.length)S.pops.push({k:'perfect',ps:R.perf,h:hus});if(R.won.length)S.pops.push({k:'goals',l:R.won.map(q=>({k:q.k,n:q.n,t:q.t,win:Q(S,q.win)}))});
+ if(st.l.length||st.gift)S.pops.push({k:'stick',l:st.l,gift:st.gift,c:st.c});if(R.order&&R.order.ok||R.reg&&R.reg.up)S.pops.push({k:'more',order:R.order&&R.order.ok?{who:R.order.who,r:R.order.r}:null,reg:R.reg&&R.reg.up?{id:R.reg.id,up:R.reg.up,clue:R.reg.clue}:null});S.pops.push(...ups);
+R.lesson=lesson(S,R,L);R.stock={...S.inv};R.sl=S.sl;R.jug={};for(const p in S.jug)if(S.jug[p].n)R.jug[p]=S.jug[p].n;newSl(S);
  R.led=S.led;R.start=S.start;R.end=S.cash;
  S.hist.push({d:S.day,p:R.profit,c:R.sold,q:Math.round(R.ql*100)});if(S.hist.length>30)S.hist.shift();
- S.led={};S.start=S.cash;nextDay(S);fillQuests(S);for(const q of S.quests)q.r=reward(S);S.last=R;S.real=Date.now();return R}
+ S.led={};S.start=S.cash;nextDay(S);fillQuests(S);R.tease=tease(S,R);for(const q of S.quests)q.r=reward(S);S.last=R;S.real=Date.now();return R}
+/* one line about what is close, so there is a reason to play tomorrow */
+function tease(S,R){const n=lvlOf(S)+1,need=LVX(n)-S.xp,o=[],nx=nextUnlock(S);o.push([need/18,{k:'lvl',n,g:Math.ceil(need/10)}]);if(nx&&R.sold)o.push([(PROD[nx].at-S.stats.cups)/R.sold,{k:'drink',p:nx,g:PROD[nx].at-S.stats.cups}]);if(S.goal&&R.profit>0&&goalCost(S)>S.cash)o.push([(goalCost(S)-S.cash)/R.profit,{k:'save',g:r2(goalCost(S)-S.cash)}]);return o.sort((a,b)=>a[0]-b[0])[0][1]}
 const worth=S=>r2(S.cash-S.loan+S.spent*.5), credit=S=>r2(45+S.avg*5+S.spent*.18);
 function bust(S){const o=Object.keys(S.loc).sort((a,b)=>VEN[b].cost-VEN[a].cost)[0];if(o){const v=Math.round(locCost(S,o)*.5);delete S.loc[o];if(S.venue===o)S.venue='home';S.loan=r2(S.loan-v);if(S.loan<0){led(S,'bank',-S.loan);S.loan=0}return'The bank sold '+VEN[o].name+' to cover your loan.'}
  S.loan=0;led(S,'bank',20*Math.pow(1.24,S.up.stand-1)-S.cash);S.rep=Math.min(S.rep,42);for(const k in UPS)if(S.up[k]>0)S.up[k]--;return'The bank took some equipment and cleared your loan. Fresh start.'}
@@ -369,9 +414,11 @@ const NEWS=[
 const r3=x=>Math.round(x*1000)/1000;
 /* one visit gift per real day. Missing a day never resets it. */
 const giftAt=(S,n)=>Q(S,Math.max(1,reward(S)*[.4,.5,.6,.7,.8,1,1.8][(n-1)%7]));
-function daily(S,date){if(S.daily.d>=date||S.day<2)return null;S.daily={n:S.daily.n+1,d:date};const x=led(S,'daily',giftAt(S,S.daily.n));if(!S.order)S.order=newOrder(S);return{n:S.daily.n,x,order:S.order}}
-function newOrder(S){const el=Object.keys(REG).filter(k=>REG[k].fav==='classic'||S.menu[REG[k].fav]),who=pick(el),p=REG[who].fav,n=Math.max(6,Math.round(guess(S)*(p==='classic'?.5:.4)));return{who,p,n,got:0,days:3,r:Q(S,Math.max(3,reward(S)*1.4))}}
-const stickers=S=>{const o=[],a=(g,k,name,got)=>o.push({g,k,name,got:!!got});for(const k of PK)a('Drinks',k,PROD[k].name,S.made[k]);for(const k of PK)a('Perfect recipes',k,PROD[k].name,S.found[k]);for(const k in REG)a('Best friends',k,REG[k].name,(S.reg[k]||0)>=REGP[3]);for(const k in TYPES)a('Customers',k,TYPES[k].name,S.seen[k]);for(const k in WX)a('Weather',k,WX[k].name,S.seen[k]);for(let t=1;t<7;t++)a('Stands',t,TIERS[t].name,S.up.stand>=t);for(const k of VK)a('Places',k,VEN[k].name,k==='home'||S.loc[k]);for(const k in DECOR)a('Décor',k,DECOR[k][0],S.dec[k]);return o};
+function daily(S,date){if(S.daily.d>=date||S.day<2)return null;S.daily={n:S.daily.n+1,d:date};const x=led(S,'daily',giftAt(S,S.daily.n));const h=S.daily.n%3===0?giveHus(S):0;let o=null;if(!S.order)o=S.order=newOrder(S);S.pops.push({k:'gift',n:S.daily.n,x,h,o:!!o});return{n:S.daily.n,x,order:S.order}}
+function newOrder(S){const el=Object.keys(REG).filter(k=>kid(S)?menu(S).includes(REG[k].fav):REG[k].fav==='classic'||S.menu[REG[k].fav]),who=pick(el),p=REG[who].fav,n=Math.max(6,Math.round(guess(S)*(p==='classic'?.5:.4)));return{who,p,n,got:0,days:3,...(kid(S)?{}:{ask:1}),r:Q(S,Math.max(3,reward(S)*1.4))}}
+/* a grown-up can say no to an order, at no cost */
+function answer(S,yes){if(!S.order||!S.order.ask)return;if(yes)delete S.order.ask;else S.order=null}
+const stickers=S=>{const o=[],a=(g,k,name,got)=>o.push({g,k,name,got:!!(got||S.got[g+':'+k])});for(const k of PK)a('Drinks',k,PROD[k].name,S.made[k]);for(const k of PK)a('Perfect recipes',k,PROD[k].name,S.found[k]);for(const k in REG)a('Best friends',k,REG[k].name,(S.reg[k]||0)>=REGP[3]);for(const k in TYPES)a('Customers',k,TYPES[k].name,S.seen[k]);for(const k in WX)a('Weather',k,WX[k].name,S.seen[k]);for(let t=1;t<7;t++)a('Stands',t,TIERS[t].name,S.up.stand>=t);for(const k of VK)a('Places',k,VEN[k].name,k==='home'||S.loc[k]);for(const k in DECOR)a('Décor',k,DECOR[k][0],S.dec[k]);return o};
 /* one money idea at a time, using the day that just happened */
 function lesson(S,R,L){const n=k=>S.learn[k]?0:1,led0=k=>-(L[k]||0),pick1=(k,t,b)=>{S.learn[k]=1;return{k,t,b}};if(!R.open)return null;
  const spent=r2([...OPS,'tax','goals'].reduce((a,k)=>a+Math.max(0,-(L[k]||0)),0)),made=r2(R.profit+spent);
@@ -386,11 +433,11 @@ function lesson(S,R,L){const n=k=>S.learn[k]?0:1,led0=k=>-(L[k]||0),pick1=(k,t,b
  if(R.day>=9&&n('save'))return pick1('save','Saving','Pick something big and tap Save for it. Watch the bar fill up.');
  if(S.creep>.93&&n('inflation'))return pick1('inflation','Inflation','When prices rise over time, the same money buys less. Growing keeps you ahead.');
  return null}
-function nextDay(S){S.day++;S.fc.shift();S.fc.push(rollWx(S,3));
+function nextDay(S){S.hard=S.hardN;S.day++;S.fc.shift();S.fc.push(rollWx(S,3));
  for(const k in S.mkt)S.mkt[k]=clamp(S.mkt[k]*Math.exp(gauss()*(kid(S)?.05:.1)-Math.log(S.mkt[k])*.2),.65,1.6);
  S.mods=S.mods.filter(x=>x.wait>0?(x.wait--,true):--x.d>0);S.news=null;
  const wd=dow(S);if(wd===0&&S.rise){S.creep=r3(S.creep*(1+S.rise));S.rise=0}
- if(wd===0){const o=['classic',...Object.keys(S.menu)].filter(k=>k!==S.crave);S.crave=Object.keys(S.menu).length?pick(o):null;S.news=S.day===15?{t:'Starter prices end soon',b:'Prices can go up from next Monday.'}:S.crave?{t:'This week',b:`Everyone wants ${PROD[S.crave].name.toLowerCase()}.`}:null}
+ if(wd===0){const o=(kid(S)?menu(S):['classic',...Object.keys(S.menu)]).filter(k=>k!==S.crave);S.crave=o.length&&Object.keys(S.menu).length?pick(o):null;S.news=S.day===15?{t:'Starter prices end soon',b:'Prices can go up from next Monday.'}:S.crave?{t:'This week',b:`Everyone wants ${PROD[S.crave].name.toLowerCase()}. They pay ${Math.round(CRAVE*100-100)}% more.`}:null}
  else if(wd===5&&(S.rise=nextRise(S)))S.news={t:`Prices up ${+(S.rise*100).toFixed(1)}% on Monday`,b:'Stock up before then.'};
  else if(wd===6&&S.rise)S.news={t:`Prices up ${+(S.rise*100).toFixed(1)}% tomorrow`,b:'Last day to stock up.'};
  else if(S.day>3&&!S.mods.length&&rnd()<.34){const n=pick(NEWS);for(const[k,m,d,w]of n[2])S.mods.push({k,m,d,wait:w||0,t:n[0]});S.news={t:n[0],b:n[1]}}}
@@ -400,9 +447,18 @@ function away(S,now){const h=Math.min((now-S.real)/36e5,awayCap(S));if(now<S.rea
  const o={h,full:h>=awayCap(S),tot:0,by:{}};for(const id in S.loc){let v=0,n=h/2;while(n>0){const f=Math.min(1,n);v+=shift(S,id,.9*f,f);n-=1}o.by[id]=led(S,'away',v);o.tot=r2(o.tot+o.by[id])}S.real=now;return o}
 /* new town */
 const goldFor=S=>Object.keys(S.loc).length<4?0:Math.floor(Math.pow(S.spent/(22000*townM(S)),.5)*2);
-function move(S){const g=goldFor(S);if(!g)return null;return fresh(S.mode,S.name,{town:S.town+1,gold:S.gold+g,perks:S.perks,stats:S.stats,menu:S.menu,reg:S.reg,made:S.made,seen:S.seen,learn:S.learn,daily:S.daily,stk:S.stk,dec:S.dec,hat:S.hat})}
+function move(S){const g=goldFor(S);if(!g)return null;return fresh(S.mode,S.name,{town:S.town+1,gold:S.gold+g,perks:S.perks,stats:S.stats,menu:S.menu,reg:S.reg,made:S.made,seen:S.seen,learn:S.learn,daily:S.daily,stk:S.stk,dec:S.dec,hat:S.hat,xp:S.xp,got:S.got,spot:S.spot,keep:S.keep,hus:S.hus,hard:S.hard,hardN:S.hardN,pops:S.pops})}
+/* ---------- app store groundwork. Nothing is for sale until an app supplies a store (see docs/PLAN.md) ----------
+   own = {full, rc:{receipt:1}}, kept apart from the two games. Free play covers the first two stands and the park. */
+const SHOP={full:{id:'full',name:'Full game'},packs:[{id:'coins_s',name:'Handful of coins',days:2},{id:'coins_m',name:'Jar of coins',days:5},{id:'coins_l',name:'Crate of coins',days:12}]};
+const FREE={stand:2,loc:['home','park']};
+const needsFull=(own,store,a,k)=>!!store&&!(own&&own.full)&&(a==='stand'?k>FREE.stand:!FREE.loc.includes(k));
+/* a pack is worth a few of your typical days, so it helps at any size and never buys the whole game */
+const packSize=(S,id)=>{const p=SHOP.packs.find(x=>x.id===id);return p?Q(S,Math.max(kid(S)?5:10,S.avg*p.days)):0};
+/* each receipt counts once, however often the store repeats it */
+function applyBuy(S,own,id,receipt){own.rc=own.rc||{};if(!receipt||own.rc[receipt])return 0;if(id==='full'){own.rc[receipt]=1;own.full=1;return 1}const n=packSize(S,id);if(!n)return 0;own.rc[receipt]=1;return led(S,'bought',n)}
 const perkCost=(S,k)=>1+(S.perks[k]||0);
 function perk(S,k){const c=perkCost(S,k);if(S.gold<c)return false;S.gold-=c;S.perks[k]=(S.perks[k]||0)+1;return true}
-return{seed,rand:()=>rnd(),clamp,ITEMS,PACK,TIERS,UPS,VEN,VK,TYPES,WX,SEASON,DAYS,PERKS,DUR,WALK,fresh,dow,season,priceOf,store,capOf,canPour,planCost,buy,buyPlan,maxPlan,maxLvl,topLvl,upCost,upgrade,locCost,buyLoc,locUpCost,upLoc,mgrCost,hire,fixCost,fix,locRate,goalCost,wage,fee,cupsMax,wtp,traffic,ideal,quality,guess,openDay,step,takeTip,wave,DECOR,REG,REGP,perfect,fame,decCost,buyDec,daily,giftAt,stickers,nextRise,sellers,refill,creep,crowdDay,pickEv,C,rushPrice,rushBuy,packs,room,unbuy,mixed,yieldOf,recOf,setPrice,idOf,limit,cupCost,pit,pour,EVENTS,rollEvent,closeDay,worth,credit,borrow,repay,away,awayCap,goldFor,townM,PROD,PK,EX,BASE,OPS,Q,led,unlocked,slots,menu,pPrice,migrate,grant,nextUnlock,toggle,canMake,anyLeft,planNeed,split,iceKeep,move,perkCost,perk,kid,reward,STEMP}
+return{YUM,rollWx,OLDAT,TASTE,tasteOf,recClue,clueNum,SPOTS,GROUND,swapSpot,LVX,lvlOf,HUSMAX,addXp,collect,celebrate,hustle,clock,homeRate,canLoc,answer,CRAVE,SHOP,needsFull,packSize,applyBuy,seed,rand:()=>rnd(),clamp,ITEMS,PACK,TIERS,UPS,VEN,VK,TYPES,WX,SEASON,DAYS,PERKS,DUR,WALK,fresh,dow,season,priceOf,store,capOf,canPour,planCost,buy,buyPlan,maxPlan,maxLvl,topLvl,upCost,upgrade,locCost,buyLoc,locUpCost,upLoc,mgrCost,hire,fixCost,fix,locRate,goalCost,wage,fee,cupsMax,wtp,traffic,ideal,quality,guess,openDay,step,takeTip,wave,DECOR,REG,REGP,perfect,fame,decCost,buyDec,daily,giftAt,stickers,nextRise,sellers,refill,creep,crowdDay,pickEv,C,rushPrice,rushBuy,packs,room,unbuy,mixed,yieldOf,recOf,setPrice,idOf,limit,cupCost,pit,pour,EVENTS,rollEvent,closeDay,worth,credit,borrow,repay,away,awayCap,goldFor,townM,PROD,PK,EX,BASE,OPS,Q,led,unlocked,slots,menu,pPrice,migrate,grant,nextUnlock,toggle,canMake,anyLeft,planNeed,split,iceKeep,move,perkCost,perk,kid,reward,STEMP}
 })();
 if(typeof module!=='undefined')module.exports=ENG;
