@@ -48,7 +48,8 @@ The last two need Playwright with Chromium. Pushing to `main` publishes in a few
 - **Upgrades** travel with the player. Places have their own level, condition and manager.
 - **Weather** is the same everywhere. Weather and condition explain what a place earned.
 - **Difficulty:** nothing automatic. Hard is a Grown-up setting that can change mid-game and starts the next morning.
-- **Income:** free to try, one purchase for the full game, extra coins for sale if wanted, no ads. Only in the app version, always behind a grown-up check.
+- **Income:** free to try, one purchase for the full game, extra coins for sale if wanted. Purchases only in the app version, always behind a grown-up check.
+- **Ads:** allowed in both modes since 2026-12-27 (before that, none). None are built yet. In Kid mode: child-safe networks or the host site's own ads only, chosen by the game and never by the child's behavior, never while selling, never at launch, always easy to close, clearly marked as ads, and never offered as a way to earn something. Buying the full game removes them.
 - **Prices:** cheap for the first three weeks, then small rises with a warning, gentler when cash is short.
 - **Money pile:** costs grow with the player so cash never just piles up.
 - **No rivals.** Removed on request. No "expected to sell" figure either.

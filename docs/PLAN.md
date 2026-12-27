@@ -4,7 +4,7 @@ Not started. In no particular order.
 - **More to do while selling:** pour timing, combos and VIP customers.
 - **Weekly special day:** one day a week with its own rule, such as a one-drink festival.
 - **Place mastery:** up to 3 stars per place for selling there in person, so old places keep a purpose.
-- **Income:** free to try, one purchase unlocks the full game, extra coins for sale if wanted, no ads.
+- **Income:** free to try, one purchase unlocks the full game, extra coins for sale if wanted. Child-safe ads allowed, see the Ads rule in `CLAUDE.md`.
 
 ## App store groundwork
 The game side is built and hidden. Nothing is for sale on the website.

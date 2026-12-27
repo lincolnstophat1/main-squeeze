@@ -1,5 +1,8 @@
 # Change log
 
+## 2026-12-27, rule change
+- Child-safe ads are now allowed. Nothing in the game has changed yet.
+
 ## 2026-12-27, round 3
 **Rewards**
 - Stickers, goals, levels, perfect recipes, places, new drinks and gifts each get a celebration window with a × and a button to go and look. It waits until closed.
