@@ -77,7 +77,7 @@ The last two need Playwright with Chromium. Pushing to `main` publishes in a few
 Stored in the browser on each device: `squeeze:kid`, `squeeze:adult`, `squeeze:set`. The website has no cloud save, so clearing browser data erases progress.
 
 ## Known issues and open work
-- **Kids tablets:** Amazon hides the web browser in a child profile when there is no internet, so the site cannot be opened offline there. It has to be a real app. An install file built for Fire tablets was refused with "App not installed", cause unproven. Next idea: Amazon Appstore. The app project and its signing key are kept privately, not here.
+- **Kids tablets:** Amazon hides the web browser in a child profile when there is no internet, so the site cannot be opened offline there. It has to be a real app. An install file built for Fire tablets was refused with "App not installed", cause unproven. Next idea: Amazon Appstore. The app project is in `archive/`, without its signing key (see `archive/README.md`).
 - **Balance:** a skilled player ends up about 80 times richer than a careless one by day 60. The last helper and the café take over 200 days to pay back.
 - **Not tested** on a real Fire tablet by the developer, only in desktop Chromium at tablet sizes.
 - Longer-term ideas are in `docs/PLAN.md`.

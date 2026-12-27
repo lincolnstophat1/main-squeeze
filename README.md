@@ -11,6 +11,7 @@ A 3D lemonade stand game with a Kid mode (coins, hints) and a Grown-up mode (dol
 | `src/` | The game's source: `engine.js` (money, stock, customers), `gfx.js` (3D scene), `game.js` (screens), `style.css`, `body.html`, `build.js` |
 | `tests/` | `economy.js` (plays hundreds of days, checks the books balance), `ui.js` (taps through the game), `offline.js` (full screen, no internet, saved progress) |
 | `docs/` | Change log and long-term plan |
+| `archive/` | Older zip packages, including the tablet app project |
 | `CLAUDE.md` | Full reference: rules, design decisions, key numbers, known issues |
 
 ## Making a change
