@@ -14,6 +14,13 @@ The game side is built and hidden. Nothing is for sale on the website.
 - A grown-up check (a times table question) comes before every purchase. Check each store's current rules for children's apps before release.
 - Still needed: the app itself, store accounts, real billing, and checking receipts on a server.
 
+## Game sites
+Coolmath was considered and dropped, because it pays once. Chosen direction: sites that keep paying.
+- **Order:** itch.io and Wavedash for early feedback, then CrazyGames. Poki wants to be the only website. Spawn games are made on Spawn. YouTube Playables is by invitation.
+- Upload the `portal/` folder as a zip. It is Grown-up only.
+- To connect ads, supply `window.SQ_ADS = {childSafe, show()}`. CrazyGames allows ads only after its trial.
+- Choose the final name first. CrazyGames requires original names.
+
 ## Known balance notes
 - A skilled player ends up about 80 times richer than a careless one by day 60.
 - The last helper and the café take more than 200 days to pay back.

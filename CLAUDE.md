@@ -50,6 +50,7 @@ The last two need Playwright with Chromium. Pushing to `main` publishes in a few
 - **Difficulty:** nothing automatic. Hard is a Grown-up setting that can change mid-game and starts the next morning.
 - **Income:** free to try, one purchase for the full game, extra coins for sale if wanted. Purchases only in the app version, always behind a grown-up check.
 - **Ads:** allowed in both modes since 2026-12-27 (before that, none). None are built yet. In Kid mode: child-safe networks or the host site's own ads only, chosen by the game and never by the child's behavior, never while selling, never at launch, always easy to close, clearly marked as ads, and never offered as a way to earn something. Buying the full game removes them.
+- **Children's privacy (required, do not loosen):** the game contacts nobody, sets no cookies and has no accounts, chat or tracking. `E.adOk` decides every ad. Kid mode and under 16s only ever get ads from a source marked `childSafe`. The birthday question is neutral, comes before the first ordinary ad, and only an age group is kept (`squeeze:age`). Never load an ad company's code in Kid mode unless it is child safe. If what the game collects changes, change the privacy page in `build.js` first and ask the owner about legal review.
 - **Prices:** cheap for the first three weeks, then small rises with a warning, gentler when cash is short.
 - **Money pile:** costs grow with the player so cash never just piles up.
 - **No rivals.** Removed on request. No "expected to sell" figure either.
@@ -70,7 +71,7 @@ The last two need Playwright with Chromium. Pushing to `main` publishes in a few
 | `game.js` screens | `title`, `setup`, `pStand`, `pShop`, `pRecipe`, `pUp`, `pDec`, `pPlaces`, `pBook`, `live`, `restock`, `liveRec`, `report`, `settings`, `POP` celebration windows, `pSpots` arrange décor, `shop` |
 | `game.js` actions | object `A`. A button with `data-a="name"` runs `A.name` |
 | `gfx.js` | `build` stand, `SPOT` 8 décor spots, `venue` backdrop, `person`, `decor`, `sky`, `tick` animation |
-| `build.js` | Website-only extras: full screen button, offline worker |
+| `build.js` | Website-only extras: full screen button, offline worker. Also makes `privacy.html` and `portal/`, the Grown-up only copy for game sites (not committed) |
 
 ## Key numbers
 **Start:** Kid $25 (shown as 100 coins, 4 coins to $1), Grown-up $20. Price $1.00. Rating 2.5 stars.
@@ -103,11 +104,12 @@ Drinks earned under older, lower numbers are kept (`S.keep`).
 **Regulars:** friendship levels at 2, 6, 12 and 20 points. Levels 2 and 3 give a recipe clue.
 
 ## Save data
-Stored in the browser on each device: `squeeze:kid`, `squeeze:adult`, `squeeze:set`, and `squeeze:own` for purchases. The website has no cloud save, so clearing browser data erases progress.
+Stored in the browser on each device: `squeeze:kid`, `squeeze:adult`, `squeeze:set`, `squeeze:own` for purchases, and `squeeze:age` for the age group. The website has no cloud save, so clearing browser data erases progress.
 
 ## Known issues and open work
 - **Kids tablets:** Amazon hides the web browser in a child profile when there is no internet, so the site cannot be opened offline there. It has to be a real app. An install file built for Fire tablets was refused with "App not installed", cause unproven. Next idea: Amazon Appstore. The app project is in `archive/`, without its signing key (see `archive/README.md`).
 - **Balance:** a skilled player ends up about 80 times richer than a careless one by day 60. The last helper and the café take over 200 days to pay back.
+- **Before any ads go live:** the privacy page needs a real contact email, and a lawyer should check it. Only the rules are built; no ad company is connected.
 - **Loans:** moving to a new town clears any loan, so a player could borrow heavily and move. Not yet decided.
 - **Quitting mid-day** replays the day with new luck.
 - **After day 60** quiet days (nothing to buy or celebrate) rise from about 4% to 20% or more.

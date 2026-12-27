@@ -1,5 +1,5 @@
-const V='squeeze-1798388567144',F=['./','index.html','three.min.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','fonts/lilita.woff2','fonts/nunito600.woff2','fonts/nunito700.woff2','fonts/nunito800.woff2'];
+const V='squeeze-1798397431975',F=['./','index.html','privacy.html','three.min.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','fonts/lilita.woff2','fonts/nunito600.woff2','fonts/nunito700.woff2','fonts/nunito800.woff2'];
 /* everything is stored on install and served from the device first, so a weak car signal never stalls it. A new version installs in the background and is used next time. */
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V&&x.startsWith('squeeze-')).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const nav=e.request.mode==='navigate';e.respondWith(caches.match(nav?'./':e.request,{ignoreSearch:nav}).then(m=>m||fetch(e.request)))});
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const nav=e.request.mode==='navigate';const pv=/privacy\.html$/.test(new URL(e.request.url).pathname);e.respondWith(caches.match(pv?'privacy.html':nav?'./':e.request,{ignoreSearch:nav}).then(m=>m||fetch(e.request)))});

@@ -1,7 +1,11 @@
 # Change log
 
-## 2026-12-27, rule change
-- Child-safe ads are now allowed. Nothing in the game has changed yet.
+## 2026-12-27, children's privacy
+- Child-safe ads are now allowed, but none are connected.
+- Ad rules built in: Kid mode and under 16s never get ordinary ads. A neutral birthday question comes before the first ad, and only an age group is kept.
+- "For parents" privacy page, linked from the title.
+- Grown-up only copy for game sites.
+- Tests check that the game contacts nobody and sets no cookies.
 
 ## 2026-12-27, round 3
 **Rewards**

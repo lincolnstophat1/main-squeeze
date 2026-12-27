@@ -85,3 +85,6 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px 2px;t
 .pl .btn:not(.p){background:var(--sheet)}.pill.lv{min-width:44px;justify-content:center}.rh{background:var(--sheet)}
 @media(max-width:340px){#live .clk{flex:none;padding:0 8px}#live .clk~.btn{padding:0 10px}#ov .sl{font-size:12px}#ov .sl svg.i{display:none}.st2{gap:5px}.st2.pr b.n{min-width:62px}.live #hud .pill:not(.sq)>svg{display:none}}
 @media(max-height:480px){#live .clk{flex:none;padding:0 8px}#live .clk~.btn{padding:0 10px}}
+#par{color:#fff;background:rgba(59,29,74,.72);border-radius:12px;padding:10px 16px;margin-top:10px;font-weight:800;font-size:15px;text-decoration:none}select{font:800 17px Nunito,sans-serif;flex:1;height:50px;border-radius:14px;border:2px solid var(--line);background:var(--chip);color:var(--ink);padding:0 10px}
+#title .two{margin-top:auto}#title .two:has(>:only-child){grid-template-columns:minmax(0,280px);justify-content:center}
+.tag{display:inline-block}@media(max-width:340px){.ed .tag{white-space:normal}.ed>.row{gap:6px}.ed>.row .btn{padding:0 8px}}
