@@ -1,5 +1,16 @@
 # Change log
 
+## 2026-12-27, round 4
+- One set of files now runs on the website, game sites and future phone apps. The game works out where it is.
+- Ad levels per site: off, light, normal, heavy. All are off for now.
+- Grown-up only: watch an ad to double the daily gift or get one extra hustle a day.
+- Goals, stickers, orders and friends share one celebration window. Several levels share one too.
+- Places need higher levels: 6, 10, 13, 17, 21. Anyone who could already open a place still can.
+- The Goals page shows when the next hustle comes.
+- A loan must be paid before moving to a new town. Cash pays it first.
+- Coins bought with real money move to the new town.
+- Save version 7.
+
 ## 2026-12-27, children's privacy
 - Child-safe ads are now allowed, but none are connected.
 - Ad rules built in: Kid mode and under 16s never get ordinary ads. A neutral birthday question comes before the first ad, and only an age group is kept.
